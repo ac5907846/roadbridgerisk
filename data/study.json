@@ -1,0 +1,1555 @@
+{
+ "title": "Risk structure of road and bridge projects in Vietnam",
+ "n": 202,
+ "n_factors": 44,
+ "n_retained": 18,
+ "sizes": {
+  "Contractor": 68,
+  "Owner": 67,
+  "Public": 120,
+  "Private": 82,
+  "State budget": 170,
+  "Other sources": 32,
+  "Consultant": 67
+ },
+ "scale": "Importance of the risk factor on a five-point scale from 1 (very low) to 5 (very high)",
+ "survey_period": "April to October 2023",
+ "grand_mean": 4.197,
+ "alpha": 0.975,
+ "state_budget_percent": 84.2,
+ "views": [
+  {
+   "id": "sector",
+   "x": "Public",
+   "y": "Private",
+   "name": "Public and private sector"
+  },
+  {
+   "id": "role",
+   "x": "Owner",
+   "y": "Contractor",
+   "name": "Owners and contractors"
+  },
+  {
+   "id": "capital",
+   "x": "State budget",
+   "y": "Other sources",
+   "name": "State budget and other capital"
+  }
+ ],
+ "agreement": {
+  "kendall_w_roles": 0.847,
+  "rho": {
+   "sector": 0.797,
+   "role": 0.741,
+   "capital": 0.828
+  },
+  "unadjusted_below_05": {
+   "role": [
+    "F19",
+    "F22",
+    "F26",
+    "F38",
+    "F39"
+   ],
+   "sector": [
+    "F19",
+    "F41"
+   ],
+   "capital": [
+    "F17"
+   ]
+  },
+  "adjusted_below_05": {
+   "role": [],
+   "sector": [],
+   "capital": []
+  }
+ },
+ "structure": {
+  "variance_percent": 70.92,
+  "kmo": 0.904,
+  "first_component_percent": 48.12,
+  "parallel_analysis_components": 2,
+  "bootstrap_resamples": 2000,
+  "congruence_median_min": 0.98
+ },
+ "factors": [
+  {
+   "id": "F1",
+   "short": "Approvals and permits",
+   "label": "Problems with project approvals and permits",
+   "phase": "Feasibility and design",
+   "category": "Legal and policy",
+   "mean": 4.47,
+   "sd": 0.937,
+   "rank": 3,
+   "means": {
+    "Contractor": 4.544,
+    "Owner": 4.448,
+    "Consultant": 4.418,
+    "Public": 4.45,
+    "Private": 4.5,
+    "State budget": 4.465,
+    "Other sources": 4.5
+   },
+   "p": {
+    "role": 0.717,
+    "sector": 0.7183,
+    "capital": 0.8559
+   },
+   "p_adjusted": {
+    "role": 0.8764,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": "C4",
+   "loading": 0.814
+  },
+  {
+   "id": "F2",
+   "short": "Environmental approvals",
+   "label": "Problems with environmental approvals",
+   "phase": "Feasibility and design",
+   "category": "Legal and policy",
+   "mean": 4.188,
+   "sd": 0.969,
+   "rank": 23,
+   "means": {
+    "Contractor": 4.279,
+    "Owner": 4.03,
+    "Consultant": 4.254,
+    "Public": 4.083,
+    "Private": 4.341,
+    "State budget": 4.194,
+    "Other sources": 4.156
+   },
+   "p": {
+    "role": 0.2608,
+    "sector": 0.0582,
+    "capital": 0.8468
+   },
+   "p_adjusted": {
+    "role": 0.6941,
+    "sector": 0.6915,
+    "capital": 0.9414
+   },
+   "component": "C4",
+   "loading": 0.819
+  },
+  {
+   "id": "F3",
+   "short": "Government policy changes",
+   "label": "Changes in government policy",
+   "phase": "Feasibility and design",
+   "category": "Legal and policy",
+   "mean": 4.356,
+   "sd": 0.882,
+   "rank": 9,
+   "means": {
+    "Contractor": 4.515,
+    "Owner": 4.328,
+    "Consultant": 4.224,
+    "Public": 4.342,
+    "Private": 4.378,
+    "State budget": 4.382,
+    "Other sources": 4.219
+   },
+   "p": {
+    "role": 0.1519,
+    "sector": 0.7796,
+    "capital": 0.3808
+   },
+   "p_adjusted": {
+    "role": 0.5948,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F4",
+   "short": "Corruption and bureaucracy",
+   "label": "Corruption and bureaucracy",
+   "phase": "Feasibility and design",
+   "category": "Legal and policy",
+   "mean": 4.188,
+   "sd": 1.01,
+   "rank": 23,
+   "means": {
+    "Contractor": 4.294,
+    "Owner": 4.0,
+    "Consultant": 4.269,
+    "Public": 4.092,
+    "Private": 4.329,
+    "State budget": 4.182,
+    "Other sources": 4.219
+   },
+   "p": {
+    "role": 0.1739,
+    "sector": 0.0943,
+    "capital": 0.8394
+   },
+   "p_adjusted": {
+    "role": 0.5948,
+    "sector": 0.6915,
+    "capital": 0.9414
+   },
+   "component": "C4",
+   "loading": 0.624
+  },
+  {
+   "id": "F5",
+   "short": "Capital structure",
+   "label": "Inappropriate capital structure",
+   "phase": "Feasibility and design",
+   "category": "Financial",
+   "mean": 4.243,
+   "sd": 0.99,
+   "rank": 20,
+   "means": {
+    "Contractor": 4.382,
+    "Owner": 4.194,
+    "Consultant": 4.149,
+    "Public": 4.233,
+    "Private": 4.256,
+    "State budget": 4.253,
+    "Other sources": 4.188
+   },
+   "p": {
+    "role": 0.3498,
+    "sector": 0.874,
+    "capital": 0.735
+   },
+   "p_adjusted": {
+    "role": 0.6996,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": "C3",
+   "loading": 0.728
+  },
+  {
+   "id": "F6",
+   "short": "Economic conditions",
+   "label": "Changes in economic conditions",
+   "phase": "Feasibility and design",
+   "category": "Financial",
+   "mean": 3.97,
+   "sd": 0.956,
+   "rank": 41,
+   "means": {
+    "Contractor": 4.103,
+    "Owner": 3.836,
+    "Consultant": 3.97,
+    "Public": 3.9,
+    "Private": 4.073,
+    "State budget": 3.959,
+    "Other sources": 4.031
+   },
+   "p": {
+    "role": 0.2693,
+    "sector": 0.207,
+    "capital": 0.6989
+   },
+   "p_adjusted": {
+    "role": 0.6941,
+    "sector": 0.8933,
+    "capital": 0.9414
+   },
+   "component": "C3",
+   "loading": 0.643
+  },
+  {
+   "id": "F7",
+   "short": "Total investment estimate",
+   "label": "Inaccurate estimate of the total investment",
+   "phase": "Feasibility and design",
+   "category": "Financial",
+   "mean": 4.252,
+   "sd": 0.925,
+   "rank": 17,
+   "means": {
+    "Contractor": 4.147,
+    "Owner": 4.284,
+    "Consultant": 4.328,
+    "Public": 4.267,
+    "Private": 4.232,
+    "State budget": 4.253,
+    "Other sources": 4.25
+   },
+   "p": {
+    "role": 0.4967,
+    "sector": 0.7923,
+    "capital": 0.9868
+   },
+   "p_adjusted": {
+    "role": 0.7985,
+    "sector": 0.9379,
+    "capital": 0.9868
+   },
+   "component": "C3",
+   "loading": 0.707
+  },
+  {
+   "id": "F8",
+   "short": "Owner’s financial capacity",
+   "label": "Inadequate financial capacity of the owner",
+   "phase": "Feasibility and design",
+   "category": "Financial",
+   "mean": 4.406,
+   "sd": 0.943,
+   "rank": 5,
+   "means": {
+    "Contractor": 4.529,
+    "Owner": 4.403,
+    "Consultant": 4.284,
+    "Public": 4.358,
+    "Private": 4.476,
+    "State budget": 4.365,
+    "Other sources": 4.625
+   },
+   "p": {
+    "role": 0.319,
+    "sector": 0.3742,
+    "capital": 0.0523
+   },
+   "p_adjusted": {
+    "role": 0.6941,
+    "sector": 0.9148,
+    "capital": 0.6413
+   },
+   "component": "C3",
+   "loading": 0.779
+  },
+  {
+   "id": "F9",
+   "short": "Land acquisition",
+   "label": "Problems of land acquisition, compensation and resettlement",
+   "phase": "Feasibility and design",
+   "category": "Management",
+   "mean": 4.485,
+   "sd": 0.781,
+   "rank": 2,
+   "means": {
+    "Contractor": 4.485,
+    "Owner": 4.448,
+    "Consultant": 4.522,
+    "Public": 4.508,
+    "Private": 4.451,
+    "State budget": 4.518,
+    "Other sources": 4.312
+   },
+   "p": {
+    "role": 0.8592,
+    "sector": 0.6071,
+    "capital": 0.1602
+   },
+   "p_adjusted": {
+    "role": 0.976,
+    "sector": 0.9379,
+    "capital": 0.7277
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F10",
+   "short": "Owner’s management capability",
+   "label": "Project management capability of the owner",
+   "phase": "Feasibility and design",
+   "category": "Management",
+   "mean": 4.317,
+   "sd": 0.846,
+   "rank": 12,
+   "means": {
+    "Contractor": 4.353,
+    "Owner": 4.224,
+    "Consultant": 4.373,
+    "Public": 4.308,
+    "Private": 4.329,
+    "State budget": 4.329,
+    "Other sources": 4.25
+   },
+   "p": {
+    "role": 0.5428,
+    "sector": 0.864,
+    "capital": 0.6607
+   },
+   "p_adjusted": {
+    "role": 0.7985,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F11",
+   "short": "Public opposition",
+   "label": "Public opposition to the construction process",
+   "phase": "Feasibility and design",
+   "category": "Management",
+   "mean": 3.985,
+   "sd": 1.039,
+   "rank": 39,
+   "means": {
+    "Contractor": 4.088,
+    "Owner": 3.97,
+    "Consultant": 3.896,
+    "Public": 3.967,
+    "Private": 4.012,
+    "State budget": 4.024,
+    "Other sources": 3.781
+   },
+   "p": {
+    "role": 0.5561,
+    "sector": 0.7522,
+    "capital": 0.1704
+   },
+   "p_adjusted": {
+    "role": 0.7985,
+    "sector": 0.9379,
+    "capital": 0.7277
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F12",
+   "short": "Incomplete feasibility study",
+   "label": "Incomplete feasibility study or investment project report",
+   "phase": "Feasibility and design",
+   "category": "Technical",
+   "mean": 4.243,
+   "sd": 0.912,
+   "rank": 20,
+   "means": {
+    "Contractor": 4.265,
+    "Owner": 4.224,
+    "Consultant": 4.239,
+    "Public": 4.308,
+    "Private": 4.146,
+    "State budget": 4.265,
+    "Other sources": 4.125
+   },
+   "p": {
+    "role": 0.9662,
+    "sector": 0.2258,
+    "capital": 0.48
+   },
+   "p_adjusted": {
+    "role": 0.976,
+    "sector": 0.8933,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F13",
+   "short": "Unreliable input data",
+   "label": "Unreliable input data for project preparation (e.g., inaccurate traffic forecasts; incomplete topographic, geological and hydrological surveys)",
+   "phase": "Feasibility and design",
+   "category": "Technical",
+   "mean": 4.441,
+   "sd": 0.81,
+   "rank": 4,
+   "means": {
+    "Contractor": 4.471,
+    "Owner": 4.269,
+    "Consultant": 4.582,
+    "Public": 4.442,
+    "Private": 4.439,
+    "State budget": 4.447,
+    "Other sources": 4.406
+   },
+   "p": {
+    "role": 0.0752,
+    "sector": 0.9819,
+    "capital": 0.7836
+   },
+   "p_adjusted": {
+    "role": 0.4726,
+    "sector": 0.9819,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F14",
+   "short": "Subjective appraisal",
+   "label": "Subjective project appraisal method",
+   "phase": "Feasibility and design",
+   "category": "Technical",
+   "mean": 4.158,
+   "sd": 0.884,
+   "rank": 27,
+   "means": {
+    "Contractor": 4.206,
+    "Owner": 4.0,
+    "Consultant": 4.269,
+    "Public": 4.108,
+    "Private": 4.232,
+    "State budget": 4.153,
+    "Other sources": 4.188
+   },
+   "p": {
+    "role": 0.1838,
+    "sector": 0.3279,
+    "capital": 0.8305
+   },
+   "p_adjusted": {
+    "role": 0.5948,
+    "sector": 0.9018,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F15",
+   "short": "Cost above expectation",
+   "label": "Construction cost higher than expected",
+   "phase": "Construction",
+   "category": "Financial",
+   "mean": 4.282,
+   "sd": 0.889,
+   "rank": 15,
+   "means": {
+    "Contractor": 4.265,
+    "Owner": 4.284,
+    "Consultant": 4.299,
+    "Public": 4.292,
+    "Private": 4.268,
+    "State budget": 4.294,
+    "Other sources": 4.219
+   },
+   "p": {
+    "role": 0.976,
+    "sector": 0.8542,
+    "capital": 0.6769
+   },
+   "p_adjusted": {
+    "role": 0.976,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": "C2",
+   "loading": 0.756
+  },
+  {
+   "id": "F16",
+   "short": "Material and labor prices",
+   "label": "Escalation of construction cost due to changes in material and labor prices",
+   "phase": "Construction",
+   "category": "Financial",
+   "mean": 4.252,
+   "sd": 0.881,
+   "rank": 17,
+   "means": {
+    "Contractor": 4.265,
+    "Owner": 4.224,
+    "Consultant": 4.269,
+    "Public": 4.217,
+    "Private": 4.305,
+    "State budget": 4.271,
+    "Other sources": 4.156
+   },
+   "p": {
+    "role": 0.9488,
+    "sector": 0.4753,
+    "capital": 0.4741
+   },
+   "p_adjusted": {
+    "role": 0.976,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": "C2",
+   "loading": 0.848
+  },
+  {
+   "id": "F17",
+   "short": "Inflation rate",
+   "label": "Fluctuation of the inflation rate",
+   "phase": "Construction",
+   "category": "Financial",
+   "mean": 3.916,
+   "sd": 1.011,
+   "rank": 42,
+   "means": {
+    "Contractor": 3.853,
+    "Owner": 3.881,
+    "Consultant": 4.015,
+    "Public": 3.908,
+    "Private": 3.927,
+    "State budget": 3.988,
+    "Other sources": 3.531
+   },
+   "p": {
+    "role": 0.6126,
+    "sector": 0.8981,
+    "capital": 0.0239
+   },
+   "p_adjusted": {
+    "role": 0.8218,
+    "sector": 0.9409,
+    "capital": 0.6413
+   },
+   "component": "C2",
+   "loading": 0.782
+  },
+  {
+   "id": "F18",
+   "short": "Interest rate",
+   "label": "Fluctuation of the interest rate",
+   "phase": "Construction",
+   "category": "Financial",
+   "mean": 3.807,
+   "sd": 1.011,
+   "rank": 44,
+   "means": {
+    "Contractor": 3.809,
+    "Owner": 3.701,
+    "Consultant": 3.91,
+    "Public": 3.792,
+    "Private": 3.829,
+    "State budget": 3.859,
+    "Other sources": 3.531
+   },
+   "p": {
+    "role": 0.4911,
+    "sector": 0.7922,
+    "capital": 0.0749
+   },
+   "p_adjusted": {
+    "role": 0.7985,
+    "sector": 0.9379,
+    "capital": 0.6413
+   },
+   "component": "C2",
+   "loading": 0.707
+  },
+  {
+   "id": "F19",
+   "short": "Lack of cash flow",
+   "label": "Lack of cash flow",
+   "phase": "Construction",
+   "category": "Financial",
+   "mean": 4.366,
+   "sd": 0.831,
+   "rank": 7,
+   "means": {
+    "Contractor": 4.544,
+    "Owner": 4.149,
+    "Consultant": 4.403,
+    "Public": 4.267,
+    "Private": 4.512,
+    "State budget": 4.394,
+    "Other sources": 4.219
+   },
+   "p": {
+    "role": 0.0194,
+    "sector": 0.0354,
+    "capital": 0.2976
+   },
+   "p_adjusted": {
+    "role": 0.2843,
+    "sector": 0.6915,
+    "capital": 0.9352
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F20",
+   "short": "Risk allocation",
+   "label": "Inappropriate allocation of risk responsibilities among the parties",
+   "phase": "Construction",
+   "category": "Management",
+   "mean": 4.01,
+   "sd": 1.007,
+   "rank": 36,
+   "means": {
+    "Contractor": 4.147,
+    "Owner": 3.776,
+    "Consultant": 4.104,
+    "Public": 3.933,
+    "Private": 4.122,
+    "State budget": 4.024,
+    "Other sources": 3.938
+   },
+   "p": {
+    "role": 0.0646,
+    "sector": 0.1877,
+    "capital": 0.6695
+   },
+   "p_adjusted": {
+    "role": 0.4726,
+    "sector": 0.8933,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F21",
+   "short": "Decision making",
+   "label": "Poor decision-making process",
+   "phase": "Construction",
+   "category": "Management",
+   "mean": 4.173,
+   "sd": 0.884,
+   "rank": 25,
+   "means": {
+    "Contractor": 4.309,
+    "Owner": 4.015,
+    "Consultant": 4.194,
+    "Public": 4.1,
+    "Private": 4.28,
+    "State budget": 4.182,
+    "Other sources": 4.125
+   },
+   "p": {
+    "role": 0.1505,
+    "sector": 0.148,
+    "capital": 0.7257
+   },
+   "p_adjusted": {
+    "role": 0.5948,
+    "sector": 0.8933,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F22",
+   "short": "Coordination and communication",
+   "label": "Poor organization, coordination and communication",
+   "phase": "Construction",
+   "category": "Management",
+   "mean": 4.084,
+   "sd": 0.885,
+   "rank": 32,
+   "means": {
+    "Contractor": 4.294,
+    "Owner": 3.866,
+    "Consultant": 4.09,
+    "Public": 4.017,
+    "Private": 4.183,
+    "State budget": 4.112,
+    "Other sources": 3.938
+   },
+   "p": {
+    "role": 0.0184,
+    "sector": 0.176,
+    "capital": 0.2923
+   },
+   "p_adjusted": {
+    "role": 0.2843,
+    "sector": 0.8933,
+    "capital": 0.9352
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F23",
+   "short": "Contractor’s management capability",
+   "label": "Project management capability of the contractor",
+   "phase": "Construction",
+   "category": "Management",
+   "mean": 4.391,
+   "sd": 0.773,
+   "rank": 6,
+   "means": {
+    "Contractor": 4.441,
+    "Owner": 4.373,
+    "Consultant": 4.358,
+    "Public": 4.342,
+    "Private": 4.463,
+    "State budget": 4.412,
+    "Other sources": 4.281
+   },
+   "p": {
+    "role": 0.8029,
+    "sector": 0.2666,
+    "capital": 0.4051
+   },
+   "p_adjusted": {
+    "role": 0.9549,
+    "sector": 0.9018,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F24",
+   "short": "Tendering delays",
+   "label": "Delays in the tendering process",
+   "phase": "Construction",
+   "category": "Management",
+   "mean": 4.015,
+   "sd": 0.938,
+   "rank": 35,
+   "means": {
+    "Contractor": 4.176,
+    "Owner": 3.91,
+    "Consultant": 3.955,
+    "Public": 3.967,
+    "Private": 4.085,
+    "State budget": 4.029,
+    "Other sources": 3.938
+   },
+   "p": {
+    "role": 0.2111,
+    "sector": 0.3712,
+    "capital": 0.6361
+   },
+   "p_adjusted": {
+    "role": 0.6192,
+    "sector": 0.9148,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F25",
+   "short": "Unclear contract",
+   "label": "Unclear and conflicting contract conditions",
+   "phase": "Construction",
+   "category": "Management",
+   "mean": 4.208,
+   "sd": 0.862,
+   "rank": 22,
+   "means": {
+    "Contractor": 4.309,
+    "Owner": 4.09,
+    "Consultant": 4.224,
+    "Public": 4.125,
+    "Private": 4.329,
+    "State budget": 4.224,
+    "Other sources": 4.125
+   },
+   "p": {
+    "role": 0.3313,
+    "sector": 0.0898,
+    "capital": 0.5594
+   },
+   "p_adjusted": {
+    "role": 0.6941,
+    "sector": 0.6915,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F26",
+   "short": "Owner or financier interventions",
+   "label": "Requests or interventions by the financier or owner during construction",
+   "phase": "Construction",
+   "category": "Management",
+   "mean": 3.99,
+   "sd": 0.992,
+   "rank": 38,
+   "means": {
+    "Contractor": 4.206,
+    "Owner": 3.731,
+    "Consultant": 4.03,
+    "Public": 3.925,
+    "Private": 4.085,
+    "State budget": 4.012,
+    "Other sources": 3.875
+   },
+   "p": {
+    "role": 0.0187,
+    "sector": 0.2436,
+    "capital": 0.484
+   },
+   "p_adjusted": {
+    "role": 0.2843,
+    "sector": 0.8933,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F27",
+   "short": "Unsuitable schedule",
+   "label": "Schedule unsuited to the nature of the work items",
+   "phase": "Construction",
+   "category": "Technical",
+   "mean": 4.144,
+   "sd": 0.866,
+   "rank": 29,
+   "means": {
+    "Contractor": 4.221,
+    "Owner": 4.03,
+    "Consultant": 4.179,
+    "Public": 4.125,
+    "Private": 4.171,
+    "State budget": 4.194,
+    "Other sources": 3.875
+   },
+   "p": {
+    "role": 0.4076,
+    "sector": 0.7096,
+    "capital": 0.0544
+   },
+   "p_adjusted": {
+    "role": 0.7797,
+    "sector": 0.9379,
+    "capital": 0.6413
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F28",
+   "short": "Technology and methods",
+   "label": "Unsuitable construction technology or methods",
+   "phase": "Construction",
+   "category": "Technical",
+   "mean": 4.248,
+   "sd": 0.851,
+   "rank": 19,
+   "means": {
+    "Contractor": 4.338,
+    "Owner": 4.119,
+    "Consultant": 4.284,
+    "Public": 4.167,
+    "Private": 4.366,
+    "State budget": 4.253,
+    "Other sources": 4.219
+   },
+   "p": {
+    "role": 0.301,
+    "sector": 0.0922,
+    "capital": 0.8264
+   },
+   "p_adjusted": {
+    "role": 0.6941,
+    "sector": 0.6915,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F29",
+   "short": "Contractor competence",
+   "label": "Competence of the contractor",
+   "phase": "Construction",
+   "category": "Technical",
+   "mean": 4.53,
+   "sd": 0.678,
+   "rank": 1,
+   "means": {
+    "Contractor": 4.559,
+    "Owner": 4.522,
+    "Consultant": 4.507,
+    "Public": 4.55,
+    "Private": 4.5,
+    "State budget": 4.535,
+    "Other sources": 4.5
+   },
+   "p": {
+    "role": 0.9032,
+    "sector": 0.6156,
+    "capital": 0.8076
+   },
+   "p_adjusted": {
+    "role": 0.976,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F30",
+   "short": "Project delay",
+   "label": "Project delay",
+   "phase": "Construction",
+   "category": "Technical",
+   "mean": 4.292,
+   "sd": 0.81,
+   "rank": 14,
+   "means": {
+    "Contractor": 4.382,
+    "Owner": 4.209,
+    "Consultant": 4.284,
+    "Public": 4.283,
+    "Private": 4.305,
+    "State budget": 4.294,
+    "Other sources": 4.281
+   },
+   "p": {
+    "role": 0.4608,
+    "sector": 0.8524,
+    "capital": 0.9349
+   },
+   "p_adjusted": {
+    "role": 0.7985,
+    "sector": 0.9379,
+    "capital": 0.9794
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F31",
+   "short": "Design changes",
+   "label": "Design changes",
+   "phase": "Construction",
+   "category": "Technical",
+   "mean": 4.168,
+   "sd": 0.87,
+   "rank": 26,
+   "means": {
+    "Contractor": 4.279,
+    "Owner": 4.015,
+    "Consultant": 4.209,
+    "Public": 4.117,
+    "Private": 4.244,
+    "State budget": 4.165,
+    "Other sources": 4.188
+   },
+   "p": {
+    "role": 0.1893,
+    "sector": 0.2957,
+    "capital": 0.8874
+   },
+   "p_adjusted": {
+    "role": 0.5948,
+    "sector": 0.9018,
+    "capital": 0.9523
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F32",
+   "short": "Design quality",
+   "label": "Quality of the design and technical specifications",
+   "phase": "Construction",
+   "category": "Technical",
+   "mean": 4.351,
+   "sd": 0.798,
+   "rank": 10,
+   "means": {
+    "Contractor": 4.412,
+    "Owner": 4.269,
+    "Consultant": 4.373,
+    "Public": 4.325,
+    "Private": 4.39,
+    "State budget": 4.4,
+    "Other sources": 4.094
+   },
+   "p": {
+    "role": 0.5626,
+    "sector": 0.5718,
+    "capital": 0.0867
+   },
+   "p_adjusted": {
+    "role": 0.7985,
+    "sector": 0.9379,
+    "capital": 0.6413
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F33",
+   "short": "Material supply",
+   "label": "Sources of material supply",
+   "phase": "Construction",
+   "category": "Technical",
+   "mean": 4.277,
+   "sd": 0.824,
+   "rank": 16,
+   "means": {
+    "Contractor": 4.353,
+    "Owner": 4.254,
+    "Consultant": 4.224,
+    "Public": 4.25,
+    "Private": 4.317,
+    "State budget": 4.288,
+    "Other sources": 4.219
+   },
+   "p": {
+    "role": 0.6369,
+    "sector": 0.5604,
+    "capital": 0.6539
+   },
+   "p_adjusted": {
+    "role": 0.8218,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F34",
+   "short": "Labor and equipment",
+   "label": "Availability of qualified labor and equipment",
+   "phase": "Construction",
+   "category": "Technical",
+   "mean": 4.064,
+   "sd": 0.925,
+   "rank": 34,
+   "means": {
+    "Contractor": 4.118,
+    "Owner": 3.955,
+    "Consultant": 4.119,
+    "Public": 4.075,
+    "Private": 4.049,
+    "State budget": 4.082,
+    "Other sources": 3.969
+   },
+   "p": {
+    "role": 0.5003,
+    "sector": 0.8417,
+    "capital": 0.5302
+   },
+   "p_adjusted": {
+    "role": 0.7985,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F35",
+   "short": "Severe weather",
+   "label": "Natural disasters or severe weather",
+   "phase": "Construction",
+   "category": "Safety and environment",
+   "mean": 4.074,
+   "sd": 0.925,
+   "rank": 33,
+   "means": {
+    "Contractor": 4.176,
+    "Owner": 4.045,
+    "Consultant": 4.0,
+    "Public": 4.108,
+    "Private": 4.024,
+    "State budget": 4.082,
+    "Other sources": 4.031
+   },
+   "p": {
+    "role": 0.5163,
+    "sector": 0.5225,
+    "capital": 0.7773
+   },
+   "p_adjusted": {
+    "role": 0.7985,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F36",
+   "short": "Occupational safety",
+   "label": "Occupational safety on site",
+   "phase": "Construction",
+   "category": "Safety and environment",
+   "mean": 4.361,
+   "sd": 0.86,
+   "rank": 8,
+   "means": {
+    "Contractor": 4.426,
+    "Owner": 4.284,
+    "Consultant": 4.373,
+    "Public": 4.383,
+    "Private": 4.329,
+    "State budget": 4.382,
+    "Other sources": 4.25
+   },
+   "p": {
+    "role": 0.6239,
+    "sector": 0.6636,
+    "capital": 0.4664
+   },
+   "p_adjusted": {
+    "role": 0.8218,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": "C1",
+   "loading": 0.772
+  },
+  {
+   "id": "F37",
+   "short": "Cultural relics on site",
+   "label": "Protection of cultural relics discovered on site (e.g., antiquities, remains)",
+   "phase": "Construction",
+   "category": "Safety and environment",
+   "mean": 3.896,
+   "sd": 1.122,
+   "rank": 43,
+   "means": {
+    "Contractor": 4.029,
+    "Owner": 3.731,
+    "Consultant": 3.925,
+    "Public": 3.9,
+    "Private": 3.89,
+    "State budget": 3.947,
+    "Other sources": 3.625
+   },
+   "p": {
+    "role": 0.2948,
+    "sector": 0.9513,
+    "capital": 0.137
+   },
+   "p_adjusted": {
+    "role": 0.6941,
+    "sector": 0.9734,
+    "capital": 0.7277
+   },
+   "component": "C1",
+   "loading": 0.804
+  },
+  {
+   "id": "F38",
+   "short": "Traffic order at the site",
+   "label": "Traffic order next to the section under construction",
+   "phase": "Construction",
+   "category": "Safety and environment",
+   "mean": 3.985,
+   "sd": 1.029,
+   "rank": 39,
+   "means": {
+    "Contractor": 4.088,
+    "Owner": 3.716,
+    "Consultant": 4.149,
+    "Public": 3.925,
+    "Private": 4.073,
+    "State budget": 4.029,
+    "Other sources": 3.75
+   },
+   "p": {
+    "role": 0.0301,
+    "sector": 0.3089,
+    "capital": 0.1819
+   },
+   "p_adjusted": {
+    "role": 0.3028,
+    "sector": 0.9018,
+    "capital": 0.7277
+   },
+   "component": "C1",
+   "loading": 0.799
+  },
+  {
+   "id": "F39",
+   "short": "Environmental protection",
+   "label": "Environmental protection during construction",
+   "phase": "Construction",
+   "category": "Safety and environment",
+   "mean": 4.0,
+   "sd": 0.982,
+   "rank": 37,
+   "means": {
+    "Contractor": 4.132,
+    "Owner": 3.746,
+    "Consultant": 4.119,
+    "Public": 3.967,
+    "Private": 4.049,
+    "State budget": 4.012,
+    "Other sources": 3.938
+   },
+   "p": {
+    "role": 0.0344,
+    "sector": 0.5573,
+    "capital": 0.7043
+   },
+   "p_adjusted": {
+    "role": 0.3028,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": "C1",
+   "loading": 0.812
+  },
+  {
+   "id": "F40",
+   "short": "Unforeseen site conditions",
+   "label": "Unforeseen geological or topographical site conditions",
+   "phase": "Construction",
+   "category": "Safety and environment",
+   "mean": 4.307,
+   "sd": 0.832,
+   "rank": 13,
+   "means": {
+    "Contractor": 4.338,
+    "Owner": 4.269,
+    "Consultant": 4.313,
+    "Public": 4.275,
+    "Private": 4.354,
+    "State budget": 4.329,
+    "Other sources": 4.188
+   },
+   "p": {
+    "role": 0.8868,
+    "sector": 0.5064,
+    "capital": 0.3756
+   },
+   "p_adjusted": {
+    "role": 0.976,
+    "sector": 0.9379,
+    "capital": 0.9414
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F41",
+   "short": "Handover cooperation",
+   "label": "Lack of cooperation among the parties in handing over the works for use",
+   "phase": "Operation",
+   "category": "Operation",
+   "mean": 4.153,
+   "sd": 0.887,
+   "rank": 28,
+   "means": {
+    "Contractor": 4.309,
+    "Owner": 3.985,
+    "Consultant": 4.164,
+    "Public": 4.05,
+    "Private": 4.305,
+    "State budget": 4.153,
+    "Other sources": 4.156
+   },
+   "p": {
+    "role": 0.1047,
+    "sector": 0.0367,
+    "capital": 0.9851
+   },
+   "p_adjusted": {
+    "role": 0.5683,
+    "sector": 0.6915,
+    "capital": 0.9868
+   },
+   "component": "C1",
+   "loading": 0.719
+  },
+  {
+   "id": "F42",
+   "short": "Inadequate maintenance",
+   "label": "Inadequate maintenance of the works",
+   "phase": "Operation",
+   "category": "Operation",
+   "mean": 4.124,
+   "sd": 0.903,
+   "rank": 31,
+   "means": {
+    "Contractor": 4.206,
+    "Owner": 4.075,
+    "Consultant": 4.09,
+    "Public": 4.1,
+    "Private": 4.159,
+    "State budget": 4.153,
+    "Other sources": 3.969
+   },
+   "p": {
+    "role": 0.6537,
+    "sector": 0.6446,
+    "capital": 0.2771
+   },
+   "p_adjusted": {
+    "role": 0.8218,
+    "sector": 0.9379,
+    "capital": 0.9352
+   },
+   "component": "C1",
+   "loading": 0.784
+  },
+  {
+   "id": "F43",
+   "short": "Inefficient operation",
+   "label": "Economically inefficient operation",
+   "phase": "Operation",
+   "category": "Operation",
+   "mean": 4.129,
+   "sd": 0.937,
+   "rank": 30,
+   "means": {
+    "Contractor": 4.088,
+    "Owner": 4.313,
+    "Consultant": 3.985,
+    "Public": 4.167,
+    "Private": 4.073,
+    "State budget": 4.182,
+    "Other sources": 3.844
+   },
+   "p": {
+    "role": 0.1162,
+    "sector": 0.4841,
+    "capital": 0.0875
+   },
+   "p_adjusted": {
+    "role": 0.5683,
+    "sector": 0.9379,
+    "capital": 0.6413
+   },
+   "component": null,
+   "loading": null
+  },
+  {
+   "id": "F44",
+   "short": "Quality deterioration",
+   "label": "Deterioration of the quality of the works",
+   "phase": "Operation",
+   "category": "Operation",
+   "mean": 4.351,
+   "sd": 0.864,
+   "rank": 10,
+   "means": {
+    "Contractor": 4.382,
+    "Owner": 4.343,
+    "Consultant": 4.328,
+    "Public": 4.375,
+    "Private": 4.317,
+    "State budget": 4.394,
+    "Other sources": 4.125
+   },
+   "p": {
+    "role": 0.9326,
+    "sector": 0.6384,
+    "capital": 0.1629
+   },
+   "p_adjusted": {
+    "role": 0.976,
+    "sector": 0.9379,
+    "capital": 0.7277
+   },
+   "component": "C1",
+   "loading": 0.667
+  }
+ ],
+ "components": [
+  {
+   "id": "C1",
+   "name": "Site safeguards and asset stewardship",
+   "factors": [
+    "F39",
+    "F37",
+    "F38",
+    "F42",
+    "F36",
+    "F41",
+    "F44"
+   ],
+   "alpha": 0.928,
+   "variance_percent": 26.9,
+   "mean": 4.124,
+   "means": {
+    "Contractor": 4.225,
+    "Owner": 3.983,
+    "Consultant": 4.164,
+    "Public": 4.1,
+    "Private": 4.16,
+    "State budget": 4.153,
+    "Other sources": 3.973
+   },
+   "p": {
+    "role": 0.188,
+    "sector": 0.593,
+    "capital": 0.247
+   }
+  },
+  {
+   "id": "C2",
+   "name": "Construction cost and price volatility",
+   "factors": [
+    "F16",
+    "F17",
+    "F15",
+    "F18"
+   ],
+   "alpha": 0.892,
+   "variance_percent": 16.7,
+   "mean": 4.064,
+   "means": {
+    "Contractor": 4.048,
+    "Owner": 4.022,
+    "Consultant": 4.123,
+    "Public": 4.052,
+    "Private": 4.082,
+    "State budget": 4.103,
+    "Other sources": 3.859
+   },
+   "p": {
+    "role": 0.765,
+    "sector": 0.794,
+    "capital": 0.097
+   }
+  },
+  {
+   "id": "C3",
+   "name": "Financial planning and funding capacity",
+   "factors": [
+    "F8",
+    "F5",
+    "F7",
+    "F6"
+   ],
+   "alpha": 0.814,
+   "variance_percent": 15.2,
+   "mean": 4.218,
+   "means": {
+    "Contractor": 4.29,
+    "Owner": 4.179,
+    "Consultant": 4.183,
+    "Public": 4.19,
+    "Private": 4.259,
+    "State budget": 4.207,
+    "Other sources": 4.273
+   },
+   "p": {
+    "role": 0.632,
+    "sector": 0.527,
+    "capital": 0.634
+   }
+  },
+  {
+   "id": "C4",
+   "name": "Approvals and bureaucracy",
+   "factors": [
+    "F2",
+    "F1",
+    "F4"
+   ],
+   "alpha": 0.763,
+   "variance_percent": 12.1,
+   "mean": 4.282,
+   "means": {
+    "Contractor": 4.373,
+    "Owner": 4.159,
+    "Consultant": 4.313,
+    "Public": 4.208,
+    "Private": 4.39,
+    "State budget": 4.28,
+    "Other sources": 4.292
+   },
+   "p": {
+    "role": 0.281,
+    "sector": 0.11,
+    "capital": 0.939
+   }
+  }
+ ]
+}

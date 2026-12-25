@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk structure of road and bridge projects in Vietnam</title>
+  <meta name="description" content="Interactive risk map of a questionnaire survey of practitioners in Vietnam: 44 risk factors of road and bridge projects rated by contractors, owners and consultants of the public and private sectors, and the four components they form.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/barlow-semi-condensed-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/panel.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <h1 id="title">Risk structure of road and bridge projects in Vietnam</h1>
+    <ul id="numbers" class="numbers"></ul>
+  </header>
+
+  <main class="bench">
+    <figure class="map" aria-labelledby="title">
+      <div class="toolbar">
+        <fieldset class="view-switch" id="view-switch">
+          <legend>Groups compared</legend>
+          <span class="switch-title" aria-hidden="true">Compare</span>
+        </fieldset>
+      </div>
+      <div class="map-frame" id="map-frame">
+        <svg id="map" class="map-svg" role="group" aria-label="Risk map: mean rating of each risk factor by two groups"></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <p class="readout" id="readout" aria-live="polite"></p>
+      <div class="strip-frame">
+        <svg id="strip" class="strip-svg" role="group" aria-label="The 44 risk factors in questionnaire order along the project life cycle"></svg>
+      </div>
+      <figcaption class="legend" id="legend"></figcaption>
+    </figure>
+
+    <aside class="panel" id="panel" aria-label="Details and rating tool">
+      <div class="tabs" role="tablist" aria-label="Content of the panel">
+        <button type="button" role="tab" id="tab-detail" aria-controls="pane-detail" aria-selected="true">Details</button>
+        <button type="button" role="tab" id="tab-rate" aria-controls="pane-rate" aria-selected="false" tabindex="-1">Rate your own project</button>
+      </div>
+      <section role="tabpanel" id="pane-detail" aria-labelledby="tab-detail"></section>
+      <section role="tabpanel" id="pane-rate" aria-labelledby="tab-rate" hidden></section>
+    </aside>
+  </main>
+
+  <footer class="colophon">
+    <p id="term"></p>
+    <p id="data-note"></p>
+  </footer>
+
+  <p id="load-error" class="load-error" role="alert" hidden></p>
+  <noscript><p class="load-error">This page draws its figures with JavaScript. Turn JavaScript on to see them.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,61 @@
+/* The risk map (scatter of two group means) and the life-cycle strip under it. */
+
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+  gap: 0;
+  align-items: start;
+}
+@media (max-width: 980px) { .bench { grid-template-columns: 1fr; } }
+
+.map { padding: 14px var(--pad) 18px; border-right: 1px solid var(--rule); min-width: 0; }
+@media (max-width: 980px) { .map { border-right: 0; border-bottom: 1px solid var(--rule); } }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; margin-bottom: 8px; }
+.view-switch { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.view-switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.switch-title { font: 500 13.5px/1 var(--font-label); color: var(--ink-2); margin-right: 4px; text-transform: uppercase; letter-spacing: .06em; }
+.view-switch label { cursor: pointer; }
+.view-switch input { position: absolute; opacity: 0; }
+.view-switch span.opt { display: inline-block; font: 500 14px/1 var(--font-label); padding: 7px 11px; border: 1.25px solid var(--ink); border-radius: 2px; }
+.view-switch input:checked + span.opt { background: var(--ink); color: var(--plate); }
+.view-switch input:focus-visible + span.opt { outline: 2px solid var(--you); outline-offset: 2px; }
+
+.map-frame { position: relative; background: var(--plate); border: 1px solid var(--rule); }
+.map-svg { display: block; width: 100%; height: auto; }
+.strip-frame { background: var(--plate); border: 1px solid var(--rule); border-top: 0; }
+.strip-svg { display: block; width: 100%; height: auto; }
+
+.axis text, .tick text { font: 400 13px var(--font-label); fill: var(--ink-2); }
+.axis .name { font: 500 14px var(--font-label); fill: var(--ink); }
+.grid line { stroke: var(--rule); stroke-width: 1; }
+.equal { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.side-note { font: 400 13px var(--font-label); fill: var(--ink-3); }
+
+.dot { cursor: pointer; }
+.dot circle { fill: var(--g); stroke: var(--ink); stroke-width: 1.2; transition: r .12s; }
+.dot.open circle { fill: var(--plate); }
+.dot:hover circle, .dot:focus-visible circle { stroke-width: 2.4; }
+.dot:focus { outline: none; }
+.dot.dim circle { opacity: .18; }
+.dot.sel circle { stroke-width: 3; }
+.dot .halo { fill: none; stroke: var(--you); stroke-width: 2; opacity: 0; }
+.dot.sel .halo { opacity: 1; }
+.dot.you circle { stroke: var(--you); }
+
+.phase-band text { font: 500 13px var(--font-label); fill: var(--ink-2); }
+.phase-band line { stroke: var(--ink); stroke-width: 1.4; }
+.arc { fill: none; stroke: var(--g); stroke-width: 1.6; opacity: .75; }
+.arc.dim { opacity: .12; }
+
+.tip {
+  position: absolute; pointer-events: none; max-width: 260px; padding: 7px 9px;
+  background: var(--ink); color: var(--plate); font: 400 13.5px/1.35 var(--font-text); border-radius: 2px; z-index: 3;
+}
+.tip b { font-weight: 600; }
+.readout { min-height: 1.5em; margin-top: 6px; font: 400 14px/1.45 var(--font-text); color: var(--ink-2); }
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font: 400 14px/1.4 var(--font-label); color: var(--ink-2); }
+.legend button { display: inline-flex; align-items: center; padding: 3px 6px; border: 1px solid transparent; border-radius: 2px; background: none; cursor: pointer; }
+.legend button[aria-pressed="true"] { border-color: var(--ink); background: var(--plate); color: var(--ink); }
+.legend .swatch.open { background: var(--plate); }

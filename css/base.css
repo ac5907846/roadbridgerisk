@@ -1,0 +1,143 @@
+/* Tokens, type and page frame. Fonts are local files (Barlow, SIL Open Font License, see fonts/OFL.txt). */
+
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 400; font-display: swap; src: url("../fonts/barlow-semi-condensed-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url("../fonts/barlow-semi-condensed-500.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-semi-condensed-600.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../fonts/barlow-400.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../fonts/barlow-600.woff2") format("woff2"); }
+
+:root {
+  /* ground and ink */
+  --paper: #eef1ef;
+  --plate: #f9faf8;
+  --ink: #14212b;
+  --ink-2: #44515c;
+  --ink-3: #5c6871;
+  --rule: #c5cdd0;
+  --link: #a3b0b8;
+  --spoke: #6d7c88;
+  /* the rating of the visitor, and keyboard focus */
+  --you: #0072b2;
+  /* the four components (Okabe and Ito palette) */
+  --c1: #009e73;
+  --c2: #e69f00;
+  --c3: #56b4e9;
+  --c4: #cc79a7;
+
+  --font-label: "Barlow Semi Condensed", "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --font-text: "Barlow", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --pad: clamp(14px, 2.2vw, 28px);
+}
+
+.C1 { --g: var(--c1); }
+.C2 { --g: var(--c2); }
+.C3 { --g: var(--c3); }
+.C4 { --g: var(--c4); }
+.C0 { --g: var(--plate); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font-text);
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--you); outline-offset: 2px; }
+
+/* ---- header ------------------------------------------------------------------------------------- */
+
+.masthead {
+  display: grid;
+  gap: 10px 40px;
+  padding: 20px var(--pad) 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead h1 {
+  font: 600 clamp(20px, 1.94vw, 31px)/1.14 var(--font-label);
+  letter-spacing: -.005em;
+}
+
+.nb { white-space: nowrap; }
+
+.numbers { display: flex; flex-wrap: wrap; gap: 2px 0; font: 400 15.5px/1.4 var(--font-label); color: var(--ink-2); }
+.numbers li { padding-right: 14px; margin-right: 14px; border-right: 1px solid var(--rule); }
+.numbers li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+.numbers b { font-weight: 600; font-size: 1.14em; color: var(--ink); }
+@media (max-width: 700px) {
+  .numbers { gap: 2px 18px; }
+  .numbers li { border-right: 0; margin-right: 0; padding-right: 0; }
+}
+
+/* ---- footer ------------------------------------------------------------------------------------- */
+
+.colophon {
+  display: grid;
+  gap: 4px;
+  padding: 16px var(--pad) 30px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 14px;
+}
+.colophon h2 { font: 600 16px/1.3 var(--font-label); color: var(--ink); margin-bottom: 6px; }
+.colophon p + p { margin-top: 8px; }
+.colophon li { padding-left: 14px; position: relative; }
+.colophon li + li { margin-top: 6px; }
+.colophon li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 1.5px; background: var(--ink-3); }
+
+
+.load-error {
+  margin: 24px var(--pad);
+  padding: 12px 14px;
+  border: 1.5px solid var(--ink);
+  background: var(--plate);
+}
+
+/* ---- shared controls ---------------------------------------------------------------------------- */
+
+.button {
+  font: 500 13.5px/1 var(--font-label);
+  padding: 7px 12px;
+  border: 1.25px solid var(--ink);
+  border-radius: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+.button:hover { background: var(--ink); color: var(--plate); }
+.button.small { padding: 5px 9px; font-size: 13px; }
+
+.linkish {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+.linkish:hover { text-decoration-color: var(--ink); }
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--g);
+  border: 1.25px solid var(--ink);
+  vertical-align: -1px;
+  margin-right: 6px;
+}
+
+.n { color: var(--ink-3); font-weight: 400; font-size: .9em; white-space: nowrap; }
