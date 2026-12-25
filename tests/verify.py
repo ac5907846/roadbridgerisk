@@ -3,7 +3,7 @@
 Inputs:  data/study.json, 02_analysis/*/results, the files of the app
 Outputs: prints PASS or the list of problems; exit code 1 if any
 Method:  every mean of every factor is compared with table2_means_ranks_tests.csv; the components with
-         component_statistics.csv; the text files are scanned for the style rules (dash characters, the banned
+         component_statistics.csv; the project records with factor_records.csv and perception_records.json; the text files are scanned for the style rules (dash characters, the banned
          word, a leading zero in a visible text); the JavaScript files are parsed by node.
 Usage:   python tests/verify.py
 """
@@ -41,6 +41,19 @@ def main():
     for c in study["components"]:
         if abs(c["mean"] - cs.loc[c["id"], "mean"]) > 0.0006:
             problems.append(f"component {c['id']}")
+    fr = pd.read_csv(results("06_") / "factor_records.csv").set_index("item")
+    rec = json.load(open(results("06_") / "perception_records.json", encoding="utf-8"))
+    R = study["records"]
+    if R["projects"] != rec["n_projects"] or len(R["list"]) != rec["n_projects"] or abs(R["rho"] - rec["correlation"]["all effects"]["rho"]) > 0.0006:
+        problems.append("summary of the project records")
+    for f in study["factors"]:
+        r = f["records"]
+        if r["n"] != int(fr.loc[f["id"], "n_projects"]) or len(r["projects"]) != r["n"] or r["rank"] != int(fr.loc[f["id"], "record_rank"]):
+            problems.append(f"project records of {f['id']}")
+        if r["lenders"]["World Bank"] + r["lenders"]["JICA"] != r["n"]:
+            problems.append(f"lenders of {f['id']}")
+    if sum(p["factors"] for p in R["list"]) != sum(f["records"]["n"] for f in study["factors"]):
+        problems.append("factor and project counts of the records do not add up")
     files = list(APP.glob("*.html")) + list(APP.glob("js/*.js")) + list(APP.glob("css/*.css")) + [APP / "data" / "study.json"]
     for path in files:
         text = path.read_text(encoding="utf-8")

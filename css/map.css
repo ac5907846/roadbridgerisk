@@ -30,7 +30,7 @@
 .axis .name { font: 500 14px var(--font-label); fill: var(--ink); }
 .grid line { stroke: var(--rule); stroke-width: 1; }
 .equal { stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 5 4; }
-.side-note { font: 400 13px var(--font-label); fill: var(--ink-3); }
+.side-note { font: 400 13px var(--font-label); fill: var(--ink-3); paint-order: stroke; stroke: var(--plate); stroke-width: 5px; stroke-linejoin: round; }
 
 .dot { cursor: pointer; }
 .dot circle { fill: var(--g); stroke: var(--ink); stroke-width: 1.2; transition: r .12s; }

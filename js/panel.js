@@ -1,4 +1,5 @@
-// The Details pane: the study at a glance, one component, or one risk factor.
+// The Details pane: the study at a glance, one component, or one risk factor, each with what the completion
+// reports of the completed projects document.
 
 import { h, nz, mean, pv } from './format.js';
 
@@ -22,6 +23,56 @@ function tests(p, adjusted) {
     adjusted ? h('th', { text: 'p, adjusted' }) : null)), body);
 }
 
+const fact = (big, small) => h('div', {}, h('b', { text: big }), h('span', { text: small }));
+const percent = v => (100 * v).toFixed(0) + '%';
+
+function projectTable(R) {
+  const body = h('tbody', {});
+  for (const p of R.list) {
+    body.append(h('tr', {}, h('td', { text: p.name }), h('td', { text: p.lender }), h('td', { text: String(p.year) }),
+      h('td', { text: p.planned_months + ', ' + p.actual_months }), h('td', { text: String(p.factors) })));
+  }
+  return h('details', { class: 'more' }, h('summary', { text: 'The ' + R.projects + ' projects' }),
+    h('table', { class: 'tests' }, h('thead', {}, h('tr', {}, h('th', { text: 'Project' }), h('th', { text: 'Lender' }),
+      h('th', { text: 'First agreement' }), h('th', { text: 'Months planned, actual' }), h('th', { text: 'Factors' }))), body));
+}
+
+function recordsOverview(study, act) {
+  const R = study.records;
+  return [
+    h('h3', { text: 'Ratings and project records' }),
+    h('p', { class: 'lede', text: 'The ratings are set against the completion reports of ' + R.projects + ' road and bridge projects in Vietnam, ' +
+      R.lenders['World Bank'] + ' financed by the World Bank and ' + R.lenders.JICA + ' by JICA, first agreed from ' + R.approval_years[0] + ' to ' +
+      R.approval_years[1] + '. Each report was coded for occurrences of the ' + study.n_factors + ' factors; a factor counts once for a project.' }),
+    h('div', { class: 'facts' },
+      fact(nz(R.rho, 2), 'Rank correlation (ρ) of the mean rating and the share of projects'),
+      fact(R.late + ' of ' + R.projects, 'Projects that took longer than planned (median ' + R.median_delay_months.toFixed(0) + ' months)'),
+      fact(R.factors_documented + ' of ' + study.n_factors, 'Factors documented in at least one project')),
+    h('div', { class: 'actions' }, h('button', { type: 'button', class: 'button small', text: 'Show the ratings against the records', on: { click: () => act.view('records') } })),
+    projectTable(R),
+  ];
+}
+
+function recordsOf(study, f) {
+  const R = study.records, r = f.records;
+  if (!r.n) {
+    return [h('h3', { text: 'In the project records' }),
+      h('p', { class: 'lede', text: 'Not documented in any of the ' + R.projects + ' completion reports.' })];
+  }
+  const list = h('ul', { class: 'flist' });
+  for (const i of r.projects) list.append(h('li', {}, h('span', { text: R.list[i].name }), h('span', { class: 'n', text: R.list[i].lender + ', ' + R.list[i].year })));
+  return [
+    h('h3', { text: 'In the project records' }),
+    h('div', { class: 'facts' },
+      fact(r.n + ' of ' + R.projects, 'Completed projects in which it is documented (' + percent(r.share) + ')'),
+      fact(r.rank + ' of ' + study.n_factors, 'Rank by the number of projects'),
+      fact(String(r.delay), r.delay === 1 ? 'Project in which it is tied to a delay' : 'Projects in which it is tied to a delay')),
+    h('p', { class: 'scale-note', text: 'Tied to a higher cost in ' + r.cost_increase + (r.cost_increase === 1 ? ' project' : ' projects') + '. By lender: ' +
+      r.lenders['World Bank'] + ' of ' + R.lenders['World Bank'] + ' World Bank projects, ' + r.lenders.JICA + ' of ' + R.lenders.JICA + ' JICA projects.' }),
+    h('details', { class: 'more' }, h('summary', { text: r.n === 1 ? 'The project' : 'The ' + r.n + ' projects' }), list),
+  ];
+}
+
 function overview(study, act) {
   const a = study.agreement, st = study.structure;
   const cards = h('div', { class: 'cards' });
@@ -42,6 +93,7 @@ function overview(study, act) {
     h('p', { class: 'scale-note', text: study.n_retained + ' of the ' + study.n_factors + ' factors form the components (' + st.variance_percent.toFixed(1) +
       '% of their variance). The first unrotated component alone carries ' + st.first_component_percent.toFixed(1) + '%, and parallel analysis supports ' +
       st.parallel_analysis_components + ' components, so the four are facets of a shared perception of risk.' }),
+    ...recordsOverview(study, act),
   ];
 }
 
@@ -60,6 +112,8 @@ function componentView(study, c, act) {
       h('div', {}, h('b', { text: nz(c.alpha, 2) }), h('span', { text: 'Cronbach’s α' })),
       h('div', {}, h('b', { text: c.variance_percent.toFixed(1) + '%' }), h('span', { text: 'Share of variance' }))),
     h('h3', { text: 'Factors' }), list,
+    h('p', { class: 'scale-note', text: 'In the completion reports of the ' + study.records.projects + ' completed projects, a factor of this component is documented in ' +
+      percent(c.factors.reduce((a, id) => a + study.factor[id].records.share, 0) / c.factors.length) + ' of the projects on average.' }),
     h('h3', { text: 'Score by group' }), bars(c.means, c.mean),
     h('h3', { text: 'Differences between groups' }), tests(c.p),
     h('div', { class: 'actions' }, h('button', { type: 'button', class: 'button small', text: 'Back to the overview', on: { click: () => act.clear() } })),
@@ -78,6 +132,7 @@ function factorView(study, f, act) {
     c ? h('p', {}, h('span', { class: 'swatch ' + c.id }), 'Part of ', h('button', { type: 'button', class: 'linkish', text: c.name + ' (' + c.id + ')', on: { click: () => act.component(c.id) } }),
       ' (loading ' + nz(f.loading, 2) + ').')
       : h('p', { class: 'lede', text: 'Not part of a component: the removal rule of the factor analysis took it out, so it stands as a single issue.' }),
+    ...recordsOf(study, f),
     h('h3', { text: 'Rating by group' }), bars(f.means, f.mean),
     h('h3', { text: 'Differences between groups' }), tests(f.p, f.p_adjusted),
     h('div', { class: 'actions' }, h('button', { type: 'button', class: 'button small', text: 'Back to the overview', on: { click: () => act.clear() } })),
